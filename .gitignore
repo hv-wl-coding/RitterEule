@@ -1,0 +1,20 @@
+# Bisherige Einträge (Build-, Rider- & Cache-Ordner)
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+
+# MonoGame Content Pipeline Ausgaben (werden beim Build neu erzeugt)
+Content/bin/
+Content/obj/
+
+# Weitere IDE- & Editor-Ordner
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Betriebssystem-Dateien
+Thumbs.db
+.DS_Store
