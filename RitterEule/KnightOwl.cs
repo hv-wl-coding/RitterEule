@@ -124,8 +124,9 @@ public class KnightOwl : Game
         
         // 137.) lädt Spritesheet zur Angriffsanimation
         Texture2D eulenAngriff = Content.Load<Texture2D>("Sprites/ritterEule_attack");
+        Texture2D eulenAngriffHorizontal = Content.Load<Texture2D>("Sprites/ritterEule_attack_horizontal");
         
-        _spieler.Laden(eulenGehHorizontal, eulenGehRunter, eulenGehHoch, gehFrames: 4, frameDauer: 0.12f, texturAngriff: eulenAngriff, angriffFrames: 5, angriffFrameDauer: 0.08f);
+        _spieler.Laden(eulenGehHorizontal, eulenGehRunter, eulenGehHoch, gehFrames: 4, frameDauer: 0.12f, texturAngriff: eulenAngriff, angriffFrames: 5, angriffFrameDauer: 0.08f, texturAngriffHorizontal: eulenAngriffHorizontal, angriffHorizontalFrames: 5, angriffHorizontalFrameDauer: 0.08f);
         
         // 97.) Sprite für das böse Schaf laden (Pfad & Frameanzahl an Spritesheet)
         Texture2D schafTextur = Content.Load<Texture2D>("Sprites/boeses_schaf");
@@ -456,12 +457,12 @@ public class KnightOwl : Game
     // 169.) horizontal & vertikal zentrierter Text in Anzeigenrechteck
     private void ZeichneZentriertenText(string text, Rectangle bereich, Color farbe)
     {
-        if (_hudSchrift == null) // prüft ob Schriftart geladen wurde
+        if (_hudSchrift == null)                                                                                        // prüft ob Schriftart geladen wurde
             return;
 
         // Breite & Höhe des Textes in Pixeln messen anhand der Schriftart
-        Vector2 textGroesse = _hudSchrift.MeasureString(text);  // Textgröße ermitteln (X & Y)
-        Vector2 position = new(bereich.X + (bereich.Width - textGroesse.X) * 0.5f, bereich.Y + (bereich.Height - textGroesse.Y) * 0.5f); // mittige Position: Textgröße vom Rechteck abziehen und durhc 2 teilen
+        Vector2 textGroesse = _hudSchrift.MeasureString(text);                                                          // Textgröße ermitteln (X & Y)
+        Vector2 position = new(bereich.X + (bereich.Width - textGroesse.X) * 0.5f, bereich.Y + (bereich.Height - textGroesse.Y) * 0.5f); // mittige Position: Textgröße vom Rechteck abziehen und durch 2 teilen
         
         // auf ganze pixel runden um flimmern bei halben zu vermeiden
         position.X = MathF.Round(position.X); 
