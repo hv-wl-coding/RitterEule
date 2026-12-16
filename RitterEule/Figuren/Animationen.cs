@@ -37,10 +37,14 @@ public class Animationen
             return new Rectangle(spalte * _frameBreite, _zeile * _frameHoehe, _frameBreite, _frameHoehe);
         }
     }
+    
+    // 125.) zuvor springt _aktuellerFrameIndex mit % _anzahlFrames auf 0, für einen Angriff ist _nurEinmalAbspielen = true praktisch, bleibt nach letztem Frame stehen und meldet IstFertig
+    private readonly bool _nurEinmalAbspielen;
+    public bool IstFertig { get; private set; }
 
     // 76.) Konstruktor & Eingabevalidierung
     // verhindert Folgefehler wie 0-Pixel-Ausschnitte, negative Framezeiten oder Endlosschleifen beim Initialisieren der Animation
-    public Animationen(int frameBreite, int frameHoehe, int anzahlFrames, float frameDauer = 0.12f, int startSpalte = 0, int zeile = 0)
+    public Animationen(int frameBreite, int frameHoehe, int anzahlFrames, float frameDauer = 0.12f, int startSpalte = 0, int zeile = 0, bool nurEinmalAbspielen = false)
     {
         // auf ungültige Werte prüfen
         if (frameBreite <= 0) throw new ArgumentOutOfRangeException(nameof(frameBreite));
@@ -54,6 +58,7 @@ public class Animationen
         _frameDauer = frameDauer;
         _startSpalte = startSpalte;
         _zeile = zeile;
+        _nurEinmalAbspielen = nurEinmalAbspielen;
     }
 
     // 77.) Zeitfortschritt
@@ -67,13 +72,42 @@ public class Animationen
             return;
         }
 
+        // 126.) Ende einer Einmal-Animation (Angriff)
+        if (_nurEinmalAbspielen && IstFertig)
+        {
+            Laeuft = false;                                                                                             // Animation gestoppt
+            return;
+        }
+        
+        // 150.) aktiven zustand der Naimation setzen & vergangene Frame-Zeit zählen
         Laeuft = true;                                                                                                  // wenn aktiv true dann Laeuft true und Zähler addieren
         _zeitZaehler += vergangeneZeit;
 
+        // 151.) Animation frameschrittweise & zeitgesteuert weiterschalten (auch wenn ein Frame länger dauert)
         while (_zeitZaehler >= _frameDauer)                                                                             // zieht _frameDauer ab solange Zähler größer gleich
         {
-            _zeitZaehler -= _frameDauer;
-            _aktuellerFrameIndex = (_aktuellerFrameIndex + 1) % _anzahlFrames;                                          // Gehbewegung als nahtlose Endlosschleife 0 > 1 > 2 > 3 > 0
+            _zeitZaehler -= _frameDauer;                                                                                // zieht eine Framedauer ab
+            
+            // 127.) für Animationen mit einem Durchlauf
+            if (_nurEinmalAbspielen) 
+            {
+                if (_aktuellerFrameIndex < _anzahlFrames - 1)                                                           // nächsten Frame ansteuern, solange nicht der letzte erreicht ist
+                {
+                    _aktuellerFrameIndex++;
+                }
+                else                                                                                                    // letzter Frame erreicht
+                {
+                    _aktuellerFrameIndex = _anzahlFrames - 1;                                                           // hält Frameindex fest auf letztem Bild
+                    IstFertig = true;                                                                                   // Durchlauf beendet
+                    Laeuft = false;                                                                                     // stoppt Animation
+                    _zeitZaehler = 0f;                                                                                  // löscht verbleibende Restzeit damit nichts hängen bleibt
+                    break;
+                }
+            }
+            else
+            {
+                _aktuellerFrameIndex = (_aktuellerFrameIndex + 1) % _anzahlFrames; // Gehbewegung als nahtlose Endlosschleife 0 > 1 > 2 > 3 > 0
+            }
         }
     }
 
@@ -84,5 +118,6 @@ public class Animationen
         Laeuft = false;
         _zeitZaehler = 0f;
         _aktuellerFrameIndex = 0;
+        IstFertig = false;
     }
 }

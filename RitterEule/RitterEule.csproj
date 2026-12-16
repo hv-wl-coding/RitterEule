@@ -31,7 +31,6 @@
     </ItemGroup>
     <ItemGroup>
       <Folder Include="Content\Audio\" />
-      <Folder Include="Content\Fonts\" />
       <Folder Include="Systeme\" />
       <Folder Include="UI\" />
     </ItemGroup>
