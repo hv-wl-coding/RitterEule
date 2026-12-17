@@ -77,7 +77,7 @@ public class KnightOwl : Game
 
         Content.RootDirectory = "Content";                                                                              // Ordner für Texturen Sounds, Schriften
         IsMouseVisible = true;
-        IsFixedTimeStep = true;                                                                                         // Timing, standardmäßig 60 Updates/Sek (aktiviert FiexedTimeStep-Modus - ausgeführt in game.Tick() geprüft und in Update() mit ElapsedTime genutzt)
+        IsFixedTimeStep = true;                                                                                         // Timing, standardmäßig 60 Updates/Sek (aktiviert FixedTimeStep-Modus - ausgeführt in game.Tick() geprüft und in Update() mit ElapsedTime genutzt)
 
         // 15.) Spieler-Instanz mit fester Startposition
         // bei Erzeugung Größe skalieren (um die Hälfte)

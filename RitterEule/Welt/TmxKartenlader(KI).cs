@@ -75,7 +75,7 @@ public static class TmxLoader
                 .Select(int.Parse)
                 .ToArray();
 
-            // 69.) rechnet 1D-CSv-Index in 2D-Koordinaten um
+            // 69.) rechnet 1D-CSV-Index in 2D-Koordinaten um
             for (int y = 0; y < height; y++)
             {
                 for (int x = 0; x < width; x++)
@@ -90,9 +90,7 @@ public static class TmxLoader
 
                     if (istColliderLayer && gid > 0)
                     {
-                        map.Colliders.Add(
-                            Kollision.ErstelleTileHitbox(x, y, tileWidth, tileHeight, nurUntererSockel)
-                        );
+                        map.Colliders.Add(Kollision.ErstelleTileHitbox(x, y, tileWidth, tileHeight, nurUntererSockel));
                     }
                 }
             }
@@ -117,9 +115,7 @@ public static class TmxLoader
                 {
                     if (backgroundDaten[x, y] == WasserGid && !hatBegehbarenBoden[x, y])                                // wenn das zutrifft kann Figur Wasser überqueren
                     {
-                        map.Colliders.Add(
-                            Kollision.ErstelleTileHitbox(x, y, tileWidth, tileHeight)
-                        );
+                        map.Colliders.Add(Kollision.ErstelleTileHitbox(x, y, tileWidth, tileHeight));
                     }
                 }
             }
@@ -132,10 +128,7 @@ public static class TmxLoader
     // true wenn Property existiert und als Boolean geparst werden kann und true ergibt
     private static bool IstColliderLayer(XElement layerElem)
     {
-        XElement? propElem = layerElem
-            .Element("properties")?
-            .Elements("property")
-            .FirstOrDefault(p => (string?)p.Attribute("name") == "collider");
+        XElement? propElem = layerElem.Element("properties")?.Elements("property").FirstOrDefault(p => (string?)p.Attribute("name") == "collider");
 
         if (propElem == null)
             return false;

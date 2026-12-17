@@ -26,10 +26,11 @@ public class Kamera
     Matrix.CreateScale(new Vector3(zoom, zoom, 1f)) *
     Matrix.CreateTranslation(new Vector3(viewport.Width / 2f, viewport.Height / 2f, 0f));   
      */
-    public Matrix TransformationsMatrix => // berechnete Property
-        Matrix.CreateTranslation(new Vector3(-Position.X, -Position.Y, 0f));                                            // Verschiebungsmatrix in 3D-Homogenkoordinaten (Kamera nach rechts (+x) = Welt nach links (-x)
-
-    // 32.) Konstruktor: beim Erzeugend er Kamera festlegen wie groß sichtbares Fenster und begehbare welt sind (für Kameragrenzen)
+    public Matrix TransformationsMatrix =>                                                                              // berechnete Property
+        Matrix.CreateTranslation(new Vector3(-Position.X, -Position.Y, 0f));                                            // Verschiebungsmatrix (Kamera nach rechts (+x) = Welt nach links (-x) / CreateTranslation rechnet auf jede Koordinate (x,y,z) beim Zeichnen einen Versatz/Verschiebung drauf
+        // Vector3 mit 3. Dimension
+        
+    // 32.) Konstruktor: beim Erzeugen der Kamera festlegen wie groß sichtbares Fenster und begehbare welt sind (für Kameragrenzen)
     public Kamera(int sichtfeldBreite, int sichtfeldHoehe, int weltBreite, int weltHoehe)
     {
         _sichtfeldBreite = sichtfeldBreite;
@@ -54,7 +55,6 @@ public class Kamera
         // Normalfall: "maxX > 0" Welt ist größer als Sichtfeld, Eule kann sauber bis Kartenrand laufen, Kamera stoppt da
         // Sonderfall: "maxX <= 0" ist die Welt kleiner als das Fenster wird die Karte mittig im Sichtfeld zentriert (später für Innenräume)
         float finalX = maxX > 0 ? MathHelper.Clamp(gewuenschtX, 0f, maxX) : maxX / 2f;
-
         float finalY = maxY > 0 ? MathHelper.Clamp(gewuenschtY, 0f, maxY) : maxY / 2f;
 
         // 36.) Kamerazustand aktualisieren

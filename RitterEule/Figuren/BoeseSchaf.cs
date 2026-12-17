@@ -157,12 +157,12 @@ public class BoeseSchaf : NPC
     }
 
     // 104.) abstrakte Überladung von Aktualisieren (Figur)
-    public override void Aktualisieren(float vergangeneZeit)
+    public override void Aktualisieren(float vergangeneZeit)                                                            // Figur verlangt bestimmte Signatur
     {
         Aktualisieren(vergangeneZeit, 0, 0, null);                                             // Neutralwerte ab Aktualisieren-Methode delegieren
     }
 
-    public void Aktualisieren(float vergangeneZeit, int weltBreite, int weltHoehe, IReadOnlyList<Rectangle>? kollider = null)
+    public void Aktualisieren(float vergangeneZeit, int weltBreite, int weltHoehe, IReadOnlyList<Rectangle>? kollider = null) // um zusätzliche Infos ergänzt, die nicht in Basisklasse sind
     {
         // 130.) solange Aufblinken aktiv vergangene Zeit seit letztem Frame abziehen
         if (_trefferBlitzTimer > 0f)

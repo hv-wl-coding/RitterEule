@@ -118,7 +118,7 @@ public class Spieler : Figur
     
     // 10.) Ressourcen-Übergabe
     // entkoppelt Klasse Spieler vom ContentManager der Game-Klasse, KnightOwl lädt Sprite in loadContent() und reicht in diese Methode (leichter wiederverwendbar)
-    // 148.)
+    // 148.) übergibt Spieler-Klasse alle geladenen spritesheets & baut passende Geh- & Angriffsanimation
     public void Laden(Texture2D texturHorizontal, Texture2D? texturRunter = null, Texture2D? texturHoch = null, int gehFrames = 4, float frameDauer = 0.12f, Texture2D? texturAngriff = null, int angriffFrames = 5, float angriffFrameDauer = 0.10f, Texture2D? texturAngriffHorizontal = null, int angriffHorizontalFrames = 5, float angriffHorizontalFrameDauer = 0.08f)
     {
         // 81.) Texturen speichern und für jede vorhandene Laufrichtung eine eigene Animationen-Instanz aufbauen
@@ -157,7 +157,7 @@ public class Spieler : Figur
         int frames = Math.Max(1, gehFrames);
         int frameBreite = Math.Max(1, textur.Width / frames);
         int frameHoehe = textur.Height;
-        return new Animationen(frameBreite, frameHoehe, frames, frameDauer, nurEinmalAbspielen: nurEinmalAbspielen);    //
+        return new Animationen(frameBreite, frameHoehe, frames, frameDauer, nurEinmalAbspielen: nurEinmalAbspielen);    // neues Objekt Animationen an Spieler.ErstelleAnimation (retunr) übergeben an ein Feld wie _gehAnimationHorizontal oder _angriffAnimation 
     }
     
     // 134.) Kampfmethoden
@@ -420,7 +420,7 @@ public class Spieler : Figur
             }
         }
         
-        Rectangle? quellAusschnitt = _aktiveGehAnimation?.AktuellerAusschnitt;                                          // passenden Frame aus der aktiven Geh-Animation wählen
+        Rectangle? quellAusschnitt = _aktiveGehAnimation?.AktuellerAusschnitt;                                          // passenden Frame aus der aktiven Geh-Animation wählen, Quellrechteck aus dem Spritesheet (was aus der Textur ausgeschnitten wird, während Rest das Zielrechteck ist also wo und wie groß)
         SpriteEffects effekte = _aktiveGehAnimation == _gehAnimationHorizontal ? _blickrichtung : SpriteEffects.None;   // nur horizontal spiegeln, bei Hoch/Runter Fußwechsel unverändert lassen
             
         // 94.) ruft aus Spieler.Zeichnen() die Basis Zeichnen() von Figur auf

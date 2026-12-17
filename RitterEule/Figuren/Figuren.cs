@@ -40,16 +40,7 @@ public abstract class Figur
         if (textur == null)                                                                                             // fängt null-Referenzen beim Zeichnen ab
             return;
 
-        zeichenStapel.Draw(
-            textur,
-            // Ziel-Rectangle aus Position und AktuelleGroesse bauen
-            new Rectangle((int)MathF.Round(Position.X), (int)MathF.Round(Position.Y), AktuelleGroesse, AktuelleGroesse),
-            quellAusschnitt,
-            Color.White,
-            0f,
-            Vector2.Zero,
-            effekte,
-            0f
-        );
+        // Ziel-Rectangle aus Position und AktuelleGroesse bauen
+        zeichenStapel.Draw(textur, new Rectangle((int)MathF.Round(Position.X), (int)MathF.Round(Position.Y), AktuelleGroesse, AktuelleGroesse), quellAusschnitt, Color.White, 0f, Vector2.Zero, effekte, 0f);
     }
 }
